@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!go.mod
+!go.sum
+!LICENSE
+!cmd/
+!cmd/**
+!internal/
+!internal/**
+!scripts/
+!scripts/third-party-notices.sh
+!deploy/
+!deploy/compose/
+!deploy/compose/ca-certificates-notice.txt

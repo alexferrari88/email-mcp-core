@@ -1,0 +1,21 @@
+{
+  "accounts": [
+    {
+      "id": "work",
+      "address": "me@example.com",
+      "imap": {
+        "host": "imap.example.com",
+        "port": 993,
+        "tls": "tls",
+        "username": "me@example.com",
+        "password_file": "/run/secrets/mail_password"
+      }
+    }
+  ],
+  "http": {
+    "listen": "0.0.0.0:8080",
+    "behind_proxy": true,
+    "allowed_hosts": ["127.0.0.1"],
+    "bearer_token_file": "/run/secrets/mcp_token"
+  }
+}

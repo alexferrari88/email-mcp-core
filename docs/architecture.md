@@ -1,0 +1,11 @@
+# Architecture
+
+`cmd/email-mcp-core` selects transport, validates configuration and manages the process. `internal/config` validates accounts and resolves environment or file references. `internal/server` registers the typed MCP tools and enforces per-account permissions, deadlines, concurrency, send spacing and HTTP authorization. `internal/mail` owns the provider-facing operations and sanitized outcomes.
+
+The [official MCP Go SDK](https://github.com/modelcontextprotocol/go-sdk/releases/tag/v1.9.0) provides stdio, Streamable HTTP, schema validation and authentication middleware. HTTP uses request-scoped JSON responses and negotiates older client protocol revisions through the SDK. It needs no persistent SSE stream or session store. Encoded results appear once in text content so clients that consume text see the complete result without a duplicate structured body.
+
+The mail layer uses [go-imap v2](https://github.com/emersion/go-imap/releases/tag/v2.0.0-beta.9) for explicit UID commands and modern IMAP capabilities, [go-smtp](https://github.com/emersion/go-smtp) for SMTP submission, and [go-message](https://github.com/emersion/go-message) for MIME. The IMAP v2 dependency is a pinned prerelease. Controlled compatibility and race tests cover the calls on which the server relies. The OAuth resource server uses [go-oidc](https://github.com/coreos/go-oidc) and [go-jose](https://github.com/go-jose/go-jose) for issuer discovery and token verification. An external authorization server issues the tokens.
+
+Each mail operation owns its connection and releases it on completion, cancellation or deadline. Search sends IMAP criteria and fetches envelopes only for the selected UID page. Servers that return large uncompressed search responses can hit the wire cap. Narrow the date range or search terms in that case. Message reads use bounded BODY.PEEK fetches and parse MIME locally. The thread tool searches one folder by message headers and returns a bounded set of metadata. MOVE uses the provider's native capability.
+
+Sending treats the final SMTP acknowledgement and the optional IMAP Sent copy as separate outcomes. The server does no background processing and stores no mailbox copy. Go builds a self-contained executable using the host trust store for TLS.

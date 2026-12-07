@@ -1,0 +1,27 @@
+[Unit]
+Description=Email MCP Core
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=email-mcp-core
+Group=email-mcp-core
+WorkingDirectory=/opt/services/email-mcp-core
+ExecStart=/opt/services/email-mcp-core/bin/email-mcp-core serve -config /opt/services/email-mcp-core/config.json
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=130s
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

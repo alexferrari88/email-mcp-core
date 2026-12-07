@@ -1,0 +1,16 @@
+name: Feature request
+description: Describe an email workflow that needs support
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow
+      description: What are you trying to accomplish? Share a synthetic example if useful.
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current limitation
+    validations:
+      required: true

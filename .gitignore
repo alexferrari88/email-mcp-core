@@ -1,0 +1,10 @@
+/bin/
+/dist/
+/email-mcp-core
+/email-mcp-core.exe
+/config.json
+.env
+.env.*
+*.pem
+*.key
+/coverage.out

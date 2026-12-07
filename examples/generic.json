@@ -1,0 +1,13 @@
+{
+  "accounts": [
+    {
+      "id": "work",
+      "address": "Me <me@example.com>",
+      "imap": {
+        "host": "imap.example.com",
+        "username": "me@example.com",
+        "password_env": "MAIL_PASSWORD"
+      }
+    }
+  ]
+}

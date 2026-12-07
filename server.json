@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.alexferrari88/email-mcp-core",
+  "description": "Lightweight, self-hosted IMAP and SMTP server for MCP clients.",
+  "title": "Email MCP Core",
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/alexferrari88/email-mcp-core"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/alexferrari88/email-mcp-core:0.1.0",
+      "runtimeHint": "docker",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--mount",
+          "value": "type=bind,src={config_directory},dst=/etc/email-mcp-core,readonly",
+          "isRequired": true,
+          "variables": {
+            "config_directory": {
+              "description": "Absolute path to the directory containing config.json and its secret files. The container runs as UID 65532 by default.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a reproducible problem with the server or docs
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Email MCP Core version
+      placeholder: Output of email-mcp-core version
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your OS, architecture, MCP client and version, and stdio or HTTP transport.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Use synthetic examples. Remove credentials, tokens, recipient addresses, subjects and message bodies before posting.
+    validations:
+      required: true

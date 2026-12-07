@@ -1,0 +1,23 @@
+{
+  "accounts": [
+    {
+      "id": "work",
+      "address": "me@example.com",
+      "imap": {
+        "host": "imap.example.com",
+        "username": "me@example.com",
+        "password_file": "/opt/services/email-mcp-core/secrets/mail-password"
+      }
+    }
+  ],
+  "http": {
+    "listen": "127.0.0.1:8080",
+    "allowed_hosts": ["email-mcp.example.com"],
+    "oauth": {
+      "issuer": "https://id.example.com/",
+      "resource": "https://email-mcp.example.com/mcp",
+      "subject": "operator-subject-from-issuer",
+      "scope": "email.mcp"
+    }
+  }
+}

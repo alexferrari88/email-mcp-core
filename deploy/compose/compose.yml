@@ -1,0 +1,27 @@
+services:
+  email-mcp-core:
+    image: ${EMAIL_MCP_IMAGE:-ghcr.io/alexferrari88/email-mcp-core:0.1.0}
+    command: ["serve", "-config", "/etc/email-mcp-core/config.json"]
+    user: "${EMAIL_MCP_UID:-65532}:${EMAIL_MCP_GID:-65532}"
+    ports:
+      - "127.0.0.1:${EMAIL_MCP_PORT:-8080}:8080"
+    volumes:
+      - type: bind
+        source: ${EMAIL_MCP_CONFIG:?Set EMAIL_MCP_CONFIG to the absolute path of your config.json}
+        target: /etc/email-mcp-core/config.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${EMAIL_MCP_SECRETS:?Set EMAIL_MCP_SECRETS to the absolute path of your secret directory}
+        target: /run/secrets
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    restart: unless-stopped
+    stop_grace_period: 130s

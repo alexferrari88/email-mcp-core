@@ -1,0 +1,12 @@
+The image includes Alpine Linux's ca-certificates-bundle, generated from
+Mozilla's CA certificate data. The package is licensed MPL-2.0 AND MIT.
+Only the certificate data bundle is redistributed in this image.
+
+Alpine package source and instructions
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/ca-certificates
+
+Mozilla certificate data source
+https://searchfox.org/mozilla-central/source/security/nss/lib/ckfw/builtins/certdata.txt
+
+Mozilla Public License, version 2.0
+https://www.mozilla.org/MPL/2.0/

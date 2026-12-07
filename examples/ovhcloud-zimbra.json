@@ -1,0 +1,15 @@
+{
+  "accounts": [
+    {
+      "id": "work",
+      "address": "me@example.com",
+      "imap": {
+        "host": "imap.mail.ovh.net",
+        "port": 993,
+        "tls": "tls",
+        "username": "me@example.com",
+        "password_env": "MAIL_PASSWORD"
+      }
+    }
+  ]
+}

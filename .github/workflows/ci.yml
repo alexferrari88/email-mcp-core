@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Formatting and analysis
+        run: |
+          unformatted=$(gofmt -l cmd internal scripts/bench/fixture)
+          if [[ -n "$unformatted" ]]; then
+            printf 'Run gofmt on these files:\n%s\n' "$unformatted"
+            exit 1
+          fi
+          go mod verify
+          go vet ./...
+          shellcheck scripts/release.sh scripts/third-party-notices.sh
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+      - name: Unit, protocol and local email integration tests
+        run: go test ./...
+      - name: Race detector
+        run: go test -race ./...
+      - name: Vulnerability scan
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+      - name: Secret scan
+        run: go run github.com/zricethezav/gitleaks/v8@v8.30.1 git --redact .
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and verify the image
+        run: |
+          docker build --tag email-mcp-core:ci .
+          test "$(docker image inspect --format '{{.Config.User}}' email-mcp-core:ci)" = '65532:65532'
+          docker run --rm --read-only --cap-drop=ALL email-mcp-core:ci version
